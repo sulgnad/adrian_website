@@ -1,0 +1,25 @@
+// One entry per project. To add photos, put them in the project's folder and list them here.
+const set = (folder, numbers) => numbers.map((n) => `images/${folder}/${n}.jpg`);
+window.PROJECTS = [
+  { title: 'Virgil Abloh 2.0', software: 'Add software', date: 'Add date',
+    description: 'A poster series on Virgil Abloh’s work.',
+    images: set('virgil', [1, 2, 3, 4, 5, 7, 8, 6]) },
+  { title: 'Atavista', software: 'Add software', date: 'Add date',
+    description: 'Artwork for the album Atavista.',
+    images: set('atavista', [1, 2, 3, 4, 5]) },
+  { title: 'Mr. Morale & the Big Steppers', software: 'Add software', date: 'Add date',
+    description: 'Artwork for Mr. Morale & the Big Steppers.',
+    images: set('morale', [1, 2, 3, 4, 5, 6]) },
+  { title: 'Let God Sort Em Out', software: 'Add software', date: 'Add date',
+    description: 'Artwork for Clipse’s Let God Sort Em Out.',
+    images: set('clipse', [1, 2, 3, 4, 5, 6]) },
+  { title: 'JPEGMAFIA', software: 'Add software', date: 'Add date',
+    description: 'Posters for JPEGMAFIA.',
+    images: set('jpegmafia', [1, 2, 3, 4, 5]) },
+  { title: 'Steve Lacy: Oh Yeah?', software: 'Add software', date: 'Add date',
+    description: 'Cover art concepts for Steve Lacy.',
+    images: set('lacy', [1, 2, 3, 4, 5, 6]) },
+  { title: 'Westside Gunn', software: 'Add software', date: 'Add date',
+    description: 'Posters for Westside Gunn.',
+    images: set('westside', [1, 2, 3, 4, 5]) },
+];

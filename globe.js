@@ -61,8 +61,10 @@
   function layout() {
     const vw = stage.clientWidth, vh = stage.clientHeight;
     const top = 70;
-    w = Math.round(Math.min(760, vw < 700 ? vw * 0.86 : vw * 0.54));
-    h = Math.round(Math.min(660, vh - top - 28));
+    const narrow = vw < 700, room = vh - top - 28;
+    // Landscape pages on wide screens; phones keep the full height.
+    w = Math.round(narrow ? vw * 0.9 : Math.min(1100, vw * 0.8, room * 1.6));
+    h = Math.round(narrow ? room : Math.min(room, w * 0.66));
     cy = Math.round(top + (vh - top - 28) / 2);
     radius = w * RADIUS;
     camera = radius * CAMERA;
@@ -116,7 +118,7 @@
         s.el.style.transform = `translateX(${p.x}px) translateZ(${p.z}px) rotateY(${p.angle}rad)`;
         s.el.style.opacity = fade;
         s.sharp.style.opacity = sharp;
-        s.shade.style.background = `linear-gradient(90deg, rgb(23 69 90 / ${dark[0]}), rgb(23 69 90 / ${dark[1]}))`;
+        s.shade.style.background = `linear-gradient(90deg, rgb(0 0 0 / ${dark[0]}), rgb(0 0 0 / ${dark[1]}))`;
         s.el.style.clipPath = `polygon(0 ${cl}px, 100% ${cr}px, 100% ${h - cr}px, 0 ${h - cl}px)`;
       });
     });
@@ -136,16 +138,12 @@
     const zoom = Math.max(1, (h / 2 + 60) / rim);
     c.translate(stage.clientWidth / 2, cy);
     c.scale(zoom, zoom);
-    const sea = c.createRadialGradient(-rim * 0.3, -rim * 0.35, rim * 0.1, 0, 0, rim);
-    sea.addColorStop(0, '#9accdb');
-    sea.addColorStop(0.7, '#4f95b0');
-    sea.addColorStop(1, '#2b6a86');
-    c.fillStyle = sea;
+    c.fillStyle = '#222221';
     c.beginPath();
     c.arc(0, 0, rim, 0, 7);
     c.fill();
 
-    c.strokeStyle = 'rgba(255,255,255,.42)';
+    c.strokeStyle = 'rgba(246,245,240,.12)';
     c.lineWidth = 1 / zoom;
     const line = (point) => {
       c.beginPath();

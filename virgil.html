@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virgil Abloh 2.0 · Your Name</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body>
+<header>
+  <a href="index.html#work">Back to work</a>
+  <h1>Virgil Abloh 2.0</h1>
+</header>
+<main>
+<ul class="grid"></ul>
+</main>
+<dialog class="viewer" aria-labelledby="v-title">
+  <div class="info left"><h2 id="v-title"></h2><p class="software"></p></div>
+  <div class="info right"><p class="date"></p><p class="description"></p></div>
+  <div class="deck"></div>
+  <div class="controls">
+    <button type="button" data-step="-1">Previous</button>
+    <span class="count" aria-live="polite"></span>
+    <button type="button" data-step="1">Next</button>
+    <button type="button" class="close">Close</button>
+  </div>
+</dialog>
+<script src="projects.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>
