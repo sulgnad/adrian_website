@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About · Your Name</title>
+<meta name="description" content="Portfolio of Your Name.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232f7391'/%3E%3Cpath d='M16 2v28M2 16h28M16 2c-9 8-9 20 0 28 9-8 9-20 0-28' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<nav aria-label="Pages">
+  <a href="#contact">Contact</a>
+  <a href="#about">About</a>
+  <a href="#work">Work</a>
+</nav>
+
+<main id="stage">
+  <canvas id="grid" aria-hidden="true"></canvas>
+
+  <section class="page" data-page="about" aria-label="About">
+    <div class="sheet about">
+      <h1>Your Name</h1>
+      <p class="lede">One sentence about what you make and who you make it for.</p>
+      <p>A short paragraph about how you got here: where you started, what you kept coming back to, and what you work on now.</p>
+      <p>A second paragraph with something a résumé leaves out. A habit, a place, or a problem you can't put down.</p>
+      <p class="onward"><a href="#work">See my work</a></p>
+    </div>
+  </section>
+
+  <section class="page" data-page="work" aria-label="Work">
+    <div class="sheet">
+      <h1>Work</h1>
+      <ul class="tiles">
+        <li><a href="https://example.com/project-one"><span class="art a1"></span><b>Project one</b><span>What it is, in a line</span></a></li>
+        <li><a href="https://example.com/project-two"><span class="art a2"></span><b>Project two</b><span>What it is, in a line</span></a></li>
+        <li><a href="https://example.com/project-three"><span class="art a3"></span><b>Project three</b><span>What it is, in a line</span></a></li>
+        <li><a href="https://example.com/project-four"><span class="art a4"></span><b>Project four</b><span>What it is, in a line</span></a></li>
+        <li><a href="https://example.com/project-five"><span class="art a5"></span><b>Project five</b><span>What it is, in a line</span></a></li>
+        <li><a href="https://example.com/project-six"><span class="art a6"></span><b>Project six</b><span>What it is, in a line</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="page" data-page="contact" aria-label="Contact">
+    <div class="sheet contact">
+      <h1>Contact</h1>
+      <p class="lede">Email is the quickest way to reach me.</p>
+      <ul class="icons">
+        <li><a href="mailto:you@example.com"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg><span>Email</span></a></li>
+        <li><a href="https://example.com/code"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg><span>Code</span></a></li>
+        <li><a href="https://example.com/photos"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><span>Photos</span></a></li>
+        <li><a href="https://example.com/resume"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM15 3v4h4M8 12h8M8 16h8"/></svg><span>Résumé</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<p id="status" class="sr" role="status"></p>
+
+<script src="geometry.js"></script>
+<script src="globe.js"></script>
+</body>
+</html>
