@@ -42,3 +42,31 @@ h1 { margin: 48px 0 24px; font-size: clamp(44px, 11vw, 140px); font-weight: 500;
 }
 .deck { position: absolute; inset: 0; touch-action: pan-y; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 .deck.dragging { transition: none; }
+
+/* One full-width row per group, with nothing cropped. */
+.rows h2 { margin: 40px 0 12px; font-size: 13px; font-weight: 500; }
+.rows .info h2 { margin: 0; }
+.rows .grid { display: flex; align-items: flex-start; }
+.rows .grid li { flex: var(--r, 1) 1 0; min-width: 0; aspect-ratio: var(--r, 1); }
+.rows .deck button { width: min(72vw, 1100px); height: 66vh; left: calc(50% - min(72vw, 1100px) / 2); top: 17vh; }
+@media (max-width: 640px) {
+  .rows .grid { flex-direction: column; align-items: stretch; }
+  .rows .grid li { flex: none; }
+  .rows .deck button { width: 90vw; left: 5vw; }
+}
+
+/* Upright pieces fill one line, wide pieces the next. */
+.rows .grid { flex-wrap: wrap; row-gap: 7px; }
+.rows .grid li { flex-basis: 0; }
+.rows .grid li.wide { order: 2; }
+.rows .grid::before { content: ""; order: 1; flex-basis: 100%; }
+@media (max-width: 640px) { .rows .grid { flex-wrap: nowrap; row-gap: 14px; } .rows .grid::before { display: none; } }
+
+.intro { display: grid; grid-template-columns: 1fr 2fr; gap: 24px; padding-top: 14px; border-top: 1px solid #cfcdc6; font-size: 14px; line-height: 1.6; }
+.intro p { margin: 0; max-width: 60ch; }
+@media (max-width: 640px) { .intro { grid-template-columns: 1fr; gap: 12px; } }
+
+@media (max-width: 640px) { .info.right { top: auto; bottom: 64px; left: 24px; right: 24px; max-width: none; text-align: left; } }
+
+/* A wide, balanced block keeps every description's lines long and even. */
+@media (min-width: 641px) { .info.right { max-width: min(72ch, 62vw); text-wrap: balance; } }

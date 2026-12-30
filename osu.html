@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oregon State Athletics · Adrian Vargas</title>
+<link rel="stylesheet" href="gallery.css">
+</head>
+<body class="rows">
+<header>
+  <a href="index.html#work">Back to work</a>
+  <h1>Oregon State Athletics</h1>
+</header>
+<main>
+<section class="intro">
+  <p>OBN internship application<br>Illustrator</p>
+  <p>For my application to OBN (Our Beaver Nation), they gave me a one week design sprint to take one of their posters and the smaller accompanying ones. I decided to do both options and gave multiple variations.</p>
+</section>
+<h2>Inspiration</h2>
+<ul class="grid" id="inspo"></ul>
+<h2>Tip-Off Dinner</h2>
+<ul class="grid" id="tipoff"></ul>
+<h2>The Rev</h2>
+<ul class="grid" id="rev"></ul>
+<h2>Drafts</h2>
+<ul class="grid" id="drafts"></ul>
+</main>
+<dialog class="viewer" aria-labelledby="v-title">
+  <div class="info left"><h2 id="v-title"></h2><p class="software"></p></div>
+  <div class="info right"><p class="date"></p><p class="description"></p></div>
+  <div class="deck"></div>
+  <div class="controls">
+    <button type="button" data-step="-1">Previous</button>
+    <span class="count" aria-live="polite"></span>
+    <button type="button" data-step="1">Next</button>
+    <button type="button" class="close">Close</button>
+  </div>
+</dialog>
+<script src="osu-projects.js"></script>
+<script src="gallery.js"></script>
+</body>
+</html>

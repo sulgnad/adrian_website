@@ -1,6 +1,8 @@
 // Scattered grid; choosing an image gathers its project into a carousel.
 (function () {
-  const grid = document.querySelector('.grid');
+  const grid = document.querySelector('main');
+  // Pages with class "rows" keep their order and each image's own shape.
+  const fixed = document.body.classList.contains('rows');
   const viewer = document.querySelector('.viewer');
   const deck = viewer.querySelector('.deck');
   const projects = window.PROJECTS;
@@ -17,7 +19,7 @@
     return list.map((src, i) => ({ project, src, alt: project.title + ', ' + (i + 1) }));
   });
   // Shuffle so the arrangement changes on each visit.
-  for (let i = items.length - 1; i > 0; i--) {
+  for (let i = fixed ? 0 : items.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [items[i], items[j]] = [items[j], items[i]];
   }
@@ -28,12 +30,18 @@
     item.button.append(art(item.src, item.alt));
     item.button.addEventListener('click', () => open(item));
     li.append(item.button);
-    grid.append(li);
+    document.querySelector(item.project.into || '.grid').append(li);
+    const img = item.button.querySelector('img');
+    if (fixed && img) img.addEventListener('load', () => {
+      li.style.setProperty('--r', img.naturalWidth / img.naturalHeight);
+      li.classList.toggle('wide', img.naturalWidth > img.naturalHeight);
+    });
     return li;
   });
 
   // Squares of 1, 2 or 3 cells that together fill a rectangle with no gaps.
   function arrange(cols) {
+    if (fixed) return;
     const n = cells.length;
     let threes = 0;
     while (threes < 2 && (n + 8 * threes) % 3) threes++;
